@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stok BBM SPBU Pertamina</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HALAMAN LOGIN ===== -->
+  <div id="halamanLogin" class="login-bg">
+    <form id="formLogin" class="login-box">
+      <img src="logo.svg" alt="Pertamina" height="56">
+      <h1>Sistem Stok SPBU</h1>
+      <div id="pesanLogin" class="alert" hidden></div>
+      <label>Username <input id="username" required></label>
+      <label>Password <input id="password" type="password" required></label>
+      <button class="btn">Masuk</button>
+      <small>Demo: admin / admin123</small>
+    </form>
+  </div>
+
+  <!-- ===== HALAMAN UTAMA ===== -->
+  <div id="halamanUtama" hidden>
+    <span id="top"></span>
+    <!-- Navbar floating pill -->
+    <nav class="pill">
+      <div class="brand"><img src="logo.svg" alt="" height="30"><span>Stok BBM SPBU</span></div>
+      <div class="pill-link">
+        <a href="#top" class="aktif">Ringkasan</a>
+        <a href="#panelData">Data Stok</a>
+      </div>
+      <button class="keluar" id="btnKeluar">Keluar</button>
+    </nav>
+
+    <!-- Sidebar radial -->
+    <div class="radial" id="radial">
+      <button class="radial-btn" id="radialBtn" aria-label="Menu"><img src="nav-menu.svg" alt=""></button>
+      <button class="radial-item" data-aksi="home"   data-label="Ringkasan"><img src="nav-home.svg" alt=""></button>
+      <button class="radial-item" data-aksi="tabel"  data-label="Data Stok"><img src="nav-tabel.svg" alt=""></button>
+      <button class="radial-item" data-aksi="tambah" data-label="Tambah Data"><img src="nav-tambah.svg" alt=""></button>
+      <button class="radial-item" data-aksi="kritis" data-label="Stok Kritis"><img src="nav-kritis.svg" alt=""></button>
+      <button class="radial-item" data-aksi="export" data-label="Export CSV"><img src="nav-export.svg" alt=""></button>
+      <button class="radial-item" data-aksi="import" data-label="Import CSV"><img src="nav-import.svg" alt=""></button>
+    </div>
+
+    <!-- Banner -->
+    <div class="banner">
+      <div><h2>Monitoring Stok BBM</h2><p>Pantau stok tangki, penerimaan, dan penjualan SPBU</p></div>
+    </div>
+
+    <main>
+      <!-- Kartu ringkasan -->
+      <section class="cards" id="kartu"></section>
+
+      <section class="panel" id="panelData">
+        <div class="bar">
+          <input id="cari" placeholder="Cari produk, tangki, LO, supir, plat...">
+          <div>
+            <button class="btn biru" id="btnExport">Export CSV</button>
+            <label class="btn biru">Import CSV <input type="file" id="fileImport" accept=".csv" hidden></label>
+            <button class="btn" id="btnTambah">+ Tambah Data</button>
+          </div>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Produk</th><th>Kategori</th><th>Tangki</th><th>Stok / Kapasitas</th>
+                  <th>Dead Stock</th><th>Harga/L</th><th>Terjual</th><th>Pendapatan</th><th>Tgl Catat</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="isiTabel"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== FORM TAMBAH / EDIT (popup) ===== -->
+  <dialog id="dialogForm">
+    <form id="formData">
+      <h2 id="judulForm"></h2>
+      <div id="isiForm"></div>
+      <div class="bar akhir">
+        <button type="button" class="btn abu" id="btnBatal">Batal</button>
+        <button class="btn">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
